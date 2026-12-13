@@ -14,22 +14,26 @@ Spring Boot API ──JDBC──> Supabase Postgres (tables locked with RLS, onl
 ```
 
 - **Auth**: the app signs in with Supabase directly. The API only verifies the JWT (JWKS, or legacy HS256 secret).
-- **Receipt OCR**: runs on the phone with Google ML Kit. The app sends the raw text to `/receipts/parse` for a draft, uploads the photo through a signed URL, then saves the expense.
+- **Receipt OCR**: runs on the iPhone with Apple's Vision framework (a local Expo module in the app). The app sends the raw text to `/receipts/parse` for a draft, uploads the photo through a signed URL, then saves the expense.
 - **Offline**: every record has a client-generated UUID, soft deletes, and last-write-wins on `clientModifiedAt`. See Sync below.
 - **Partners**: a business can have multiple members. The owner generates a QR invite; the partner scans it and joins.
 
 ## Setup
 
+Step-by-step instructions for macOS, Windows, and Linux, plus running the app on iPhone and Android, are in the [main README](../README.md). Short version:
+
 1. Create a Supabase project. Enable Email, Google, and Apple providers under Authentication.
 2. Copy `.env.example` to `.env` and fill it in:
-   - `DATABASE_URL`: Project Settings > Database > JDBC string. Use the **session pooler (5432)** or direct connection, not the transaction pooler.
+   - `DATABASE_URL`, `DATABASE_USER`, `DATABASE_PASSWORD`: the JDBC connection from Supabase's **Connect** panel. Use the **session pooler (5432)** or direct connection, not the transaction pooler.
+   - `SUPABASE_URL`: your project URL.
    - `SUPABASE_SECRET_KEY`: Project Settings > API Keys. Server only, never ship it in the app.
    - `SUPABASE_JWT_SECRET`: leave blank unless your project still uses the legacy JWT secret.
 3. Run (Flyway creates the schema and the `receipts` bucket on first start):
    ```
-   export $(cat .env | xargs)
+   set -a; source .env; set +a
    mvn spring-boot:run
    ```
+   On Windows PowerShell, load `.env` with the snippet in the [main README](../README.md#3-start-the-backend).
 4. `mvn test` runs the unit tests (receipt parser, projection, rent math). No database needed.
 
 ## Endpoints
