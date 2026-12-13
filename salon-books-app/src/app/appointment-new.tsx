@@ -1,8 +1,8 @@
-import DateTimePicker from '@react-native-community/datetimepicker';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
+import { DateField } from '@/components/date-field';
 import { Button, Chip, ChipRow, ErrorNote, Field, Section, Segmented, Sheet, Txt } from '@/components/ui';
 import { useCurrentBusiness } from '@/context/business';
 import { api } from '@/lib/api';
@@ -105,8 +105,7 @@ export default function NewAppointment() {
       <Section title="Time">
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: S.md }}>
           <Txt color={C.inkSoft}>Starts</Txt>
-          <DateTimePicker value={start} mode="time" display="compact" minuteInterval={5}
-            onValueChange={(_e, d) => setStart(d)} />
+          <DateField value={start} mode="time" minuteInterval={5} onChange={setStart} />
         </View>
         <ChipRow wrap>
           {DURATIONS.map((m) => (

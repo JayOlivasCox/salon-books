@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Pressable, View } from 'react-native';
-import { SymbolView } from 'expo-symbols';
 
+import { Icon } from '@/components/icon';
 import { Button, Chip, ChipRow, ErrorNote, Field, Panel, Section, Sheet, Txt } from '@/components/ui';
 import { useCurrentBusiness } from '@/context/business';
 import { api } from '@/lib/api';
@@ -66,7 +66,7 @@ export default function Services() {
               {s.defaultDurationMinutes && <Txt kind="small" color={C.inkSoft}>{s.defaultDurationMinutes} min</Txt>}
             </View>
             <Pressable onPress={() => remove(s.id, s.name)} hitSlop={10} accessibilityLabel={`Remove ${s.name}`}>
-              <SymbolView name="trash" size={18} tintColor={C.expense} />
+              <Icon name="trash" size={18} tintColor={C.expense} />
             </Pressable>
           </View>
         ))}

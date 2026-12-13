@@ -1,9 +1,9 @@
 import { router } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Icon } from '@/components/icon';
 import { Chip, ChipRow, ErrorNote, Loading, Money, OfflineNote, Stepper, Txt } from '@/components/ui';
 import { useCurrentBusiness } from '@/context/business';
 import { api } from '@/lib/api';
@@ -66,7 +66,7 @@ export default function Expenses() {
               </Txt>
             </View>
             <View style={st.search}>
-              <SymbolView name="magnifyingglass" size={16} tintColor={C.inkFaint} />
+              <Icon name="magnifyingglass" size={16} tintColor={C.inkFaint} />
               <TextInput value={vendor} onChangeText={setVendor} placeholder="Filter by vendor"
                 placeholderTextColor={C.inkFaint} style={[T.body, { flex: 1, color: C.ink }]} autoCorrect={false} />
             </View>
@@ -103,14 +103,14 @@ export default function Expenses() {
                   {shortDate(item.expenseDate)}, {c?.name ?? 'Uncategorized'}{item.itemized ? `, ${item.items.length} items` : ''}
                 </Txt>
               </View>
-              {item.receiptPath && <SymbolView name="paperclip" size={14} tintColor={C.inkFaint} />}
+              {item.receiptPath && <Icon name="paperclip" size={14} tintColor={C.inkFaint} />}
               <Money value={item.total} />
             </Pressable>
           );
         }}
       />
       <Pressable onPress={() => router.push('/expense-new')} style={st.fab} accessibilityRole="button">
-        <SymbolView name="plus" size={18} tintColor="#fff" />
+        <Icon name="plus" size={18} tintColor="#fff" />
         <Txt kind="label" color="#fff">Add expense</Txt>
       </Pressable>
     </SafeAreaView>

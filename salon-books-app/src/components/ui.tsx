@@ -1,4 +1,3 @@
-import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import {
   ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
   type StyleProp, type TextInputProps, type TextStyle, type ViewStyle,
@@ -6,6 +5,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useState, type ReactNode } from 'react';
 
+import { Icon, type IconName } from '@/components/icon';
 import { money } from '@/lib/format';
 import { C, R, S, T } from '@/lib/theme';
 
@@ -62,7 +62,7 @@ export function Money({ value, size = 16, color = C.ink, style }: {
 
 export function Button({ title, onPress, kind = 'primary', loading, disabled, icon, style }: {
   title: string; onPress: () => void; kind?: 'primary' | 'secondary' | 'danger' | 'quiet';
-  loading?: boolean; disabled?: boolean; icon?: SymbolViewProps['name']; style?: StyleProp<ViewStyle>;
+  loading?: boolean; disabled?: boolean; icon?: IconName; style?: StyleProp<ViewStyle>;
 }) {
   const fg = kind === 'primary' ? '#fff' : kind === 'danger' ? C.expense : C.toner;
   return (
@@ -81,7 +81,7 @@ export function Button({ title, onPress, kind = 'primary', loading, disabled, ic
       ]}>
       {loading ? <ActivityIndicator color={fg} /> : (
         <View style={styles.btnInner}>
-          {icon && <SymbolView name={icon} size={17} tintColor={fg} />}
+          {icon && <Icon name={icon} size={17} tintColor={fg} />}
           <Text style={[T.label, { color: fg, fontSize: 16 }]}>{title}</Text>
         </View>
       )}
@@ -144,13 +144,13 @@ export function Stepper({ label, onPrev, onNext, onReset }: { label: string; onP
   return (
     <View style={styles.stepper}>
       <Pressable onPress={onPrev} hitSlop={12} accessibilityLabel="Previous">
-        <SymbolView name="chevron.left" size={18} tintColor={C.toner} />
+        <Icon name="chevron.left" size={18} tintColor={C.toner} />
       </Pressable>
       <Pressable onPress={onReset} disabled={!onReset} style={{ flex: 1 }}>
         <Txt kind="heading" style={{ textAlign: 'center' }}>{label}</Txt>
       </Pressable>
       <Pressable onPress={onNext} hitSlop={12} accessibilityLabel="Next">
-        <SymbolView name="chevron.right" size={18} tintColor={C.toner} />
+        <Icon name="chevron.right" size={18} tintColor={C.toner} />
       </Pressable>
     </View>
   );
@@ -203,7 +203,7 @@ export function OfflineNote({ savedAt }: { savedAt?: number }) {
     : undefined;
   return (
     <View style={styles.offline}>
-      <SymbolView name="wifi.slash" size={14} tintColor={C.inkSoft} />
+      <Icon name="wifi.slash" size={14} tintColor={C.inkSoft} />
       <Txt kind="small" color={C.inkSoft} style={{ flex: 1 }}>
         {when ? `You're offline. Showing data saved ${when}.` : "You're offline. Showing the last data loaded."}
       </Txt>

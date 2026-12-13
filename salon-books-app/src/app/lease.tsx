@@ -1,8 +1,8 @@
-import DateTimePicker from '@react-native-community/datetimepicker';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
+import { DateField } from '@/components/date-field';
 import { Button, Chip, ChipRow, ErrorNote, Field, Loading, Section, Segmented, Sheet, Txt } from '@/components/ui';
 import { useCurrentBusiness } from '@/context/business';
 import { api } from '@/lib/api';
@@ -74,7 +74,7 @@ export default function LeaseForm() {
 
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: S.md }}>
             <Txt color={C.inkSoft}>Starts</Txt>
-            <DateTimePicker value={start} mode="date" display="compact" onValueChange={(_e, d) => setStart(d)} />
+            <DateField value={start} mode="date" onChange={setStart} />
           </View>
 
           <Section title="How long is your contract?">
@@ -85,7 +85,7 @@ export default function LeaseForm() {
             {months === 'custom' ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: S.md }}>
                 <Txt color={C.inkSoft}>Ends</Txt>
-                <DateTimePicker value={end} mode="date" display="compact" minimumDate={start} onValueChange={(_e, d) => setEnd(d)} />
+                <DateField value={end} mode="date" minimumDate={start} onChange={setEnd} />
               </View>
             ) : (
               <Txt kind="small" color={C.inkSoft}>Ends {longDate(isoDate(computedEnd))}</Txt>

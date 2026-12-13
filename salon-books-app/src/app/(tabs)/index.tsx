@@ -1,11 +1,11 @@
 import { router } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
 import { useEffect, useState } from 'react';
 import {
   Alert, KeyboardAvoidingView, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Icon } from '@/components/icon';
 import { ErrorNote, Loading, Money, OfflineNote, Txt } from '@/components/ui';
 import { useCurrentBusiness } from '@/context/business';
 import { api } from '@/lib/api';
@@ -130,14 +130,14 @@ export default function Today() {
         <View style={st.header}>
           <View style={st.dayRow}>
             <Pressable onPress={() => goTo(addDays(date, -1))} hitSlop={12} accessibilityLabel="Previous day">
-              <SymbolView name="chevron.left" size={20} tintColor={C.toner} />
+              <Icon name="chevron.left" size={20} tintColor={C.toner} />
             </Pressable>
             <Pressable style={{ flex: 1 }} onPress={() => goTo(new Date())}>
               <Txt kind="title">{sameDay(date, new Date()) ? 'Today' : dayTitle(date)}</Txt>
               {sameDay(date, new Date()) && <Txt kind="small" color={C.inkSoft}>{dayTitle(date)}</Txt>}
             </Pressable>
             <Pressable onPress={() => goTo(addDays(date, 1))} hitSlop={12} accessibilityLabel="Next day">
-              <SymbolView name="chevron.right" size={20} tintColor={C.toner} />
+              <Icon name="chevron.right" size={20} tintColor={C.toner} />
             </Pressable>
           </View>
           <View style={st.totals}>
@@ -191,7 +191,7 @@ export default function Today() {
                     <Txt kind="small" color={C.inkSoft}>logged</Txt>
                   </View>
                 ) : (
-                  <SymbolView name="plus.circle" size={22} tintColor={selected ? C.toner : C.inkFaint} />
+                  <Icon name="plus.circle" size={22} tintColor={selected ? C.toner : C.inkFaint} />
                 )}
               </Pressable>
             );
@@ -204,7 +204,7 @@ export default function Today() {
             </View>
           ))}
           <Pressable onPress={() => router.push({ pathname: '/appointment-new', params: { date: day } })} style={st.addSlot}>
-            <SymbolView name="plus" size={16} tintColor={C.toner} />
+            <Icon name="plus" size={16} tintColor={C.toner} />
             <Txt kind="label" color={C.toner}>Add appointment</Txt>
           </Pressable>
         </ScrollView>
@@ -247,7 +247,7 @@ export default function Today() {
                 if (suggestion!.suggestedTip != null) setTip(String(suggestion!.suggestedTip));
               }}
               style={st.suggest}>
-              <SymbolView name="sparkles" size={14} tintColor={C.chair} />
+              <Icon name="sparkles" size={14} tintColor={C.chair} />
               <Text style={[T.label, { color: C.chair, flex: 1 }]} numberOfLines={1}>{suggestionText}</Text>
               <Text style={[T.label, { color: C.toner }]}>Use</Text>
             </Pressable>
