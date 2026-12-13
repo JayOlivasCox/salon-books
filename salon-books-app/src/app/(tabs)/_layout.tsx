@@ -1,6 +1,6 @@
-import { SymbolView } from 'expo-symbols';
 import { Tabs } from 'expo-router/js-tabs';
 
+import { Icon } from '@/components/icon';
 import { C } from '@/lib/theme';
 
 export default function TabsLayout() {
@@ -15,19 +15,19 @@ export default function TabsLayout() {
       }}>
       <Tabs.Screen name="index" options={{
         title: 'Today',
-        tabBarIcon: ({ color }) => <SymbolView name="scissors" size={24} tintColor={color} />,
+        tabBarIcon: ({ color }) => <Icon name="scissors" size={24} tintColor={color} />,
       }} />
       <Tabs.Screen name="expenses" options={{
         title: 'Expenses',
-        tabBarIcon: ({ color }) => <SymbolView name="receipt" size={24} tintColor={color} />,
+        tabBarIcon: ({ color }) => <Icon name="receipt" size={24} tintColor={color} />,
       }} />
       <Tabs.Screen name="reports" options={{
         title: 'Reports',
-        tabBarIcon: ({ color }) => <SymbolView name="chart.bar" size={24} tintColor={color} />,
+        tabBarIcon: ({ color }) => <Icon name="chart.bar" size={24} tintColor={color} />,
       }} />
       <Tabs.Screen name="settings" options={{
         title: 'Settings',
-        tabBarIcon: ({ color }) => <SymbolView name="gearshape" size={24} tintColor={color} />,
+        tabBarIcon: ({ color }) => <Icon name="gearshape" size={24} tintColor={color} />,
       }} />
     </Tabs>
   );

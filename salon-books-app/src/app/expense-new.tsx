@@ -1,9 +1,9 @@
-import DateTimePicker from '@react-native-community/datetimepicker';
 import { router, useLocalSearchParams } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Image, Modal, Pressable, TextInput, View } from 'react-native';
 
+import { DateField } from '@/components/date-field';
+import { Icon } from '@/components/icon';
 import { Button, Chip, ChipRow, ErrorNote, Field, Loading, Money, Section, Sheet, Txt, styles as ui } from '@/components/ui';
 import { useCurrentBusiness } from '@/context/business';
 import { api } from '@/lib/api';
@@ -186,7 +186,7 @@ export default function ExpenseForm() {
 
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: S.md }}>
             <Txt color={C.inkSoft}>Date</Txt>
-            <DateTimePicker value={date} mode="date" display="compact" onValueChange={(_e, d) => setDate(d)} />
+            <DateField value={date} mode="date" onChange={setDate} />
           </View>
 
           <View style={{ gap: S.sm }}>
@@ -220,7 +220,7 @@ export default function ExpenseForm() {
                 <TextInput style={[ui.input, { flex: 1 }]} placeholder="0.00" placeholderTextColor={C.inkFaint}
                   keyboardType="decimal-pad" value={it.amount} onChangeText={(t) => setItem(i, { amount: t })} />
                 <Pressable onPress={() => setItems(items.filter((_, j) => j !== i))} hitSlop={8} accessibilityLabel="Remove item">
-                  <SymbolView name="minus.circle" size={22} tintColor={C.expense} />
+                  <Icon name="minus.circle" size={22} tintColor={C.expense} />
                 </Pressable>
               </View>
             ))}
