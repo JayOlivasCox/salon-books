@@ -22,7 +22,7 @@ Users sign in through Supabase Auth. The app sends the Supabase access token to 
 
 The backend runs on Mac, Windows, or Linux.
 
-The app was built and tested on iPhone first. It also runs on Android, with a few gaps: receipt scanning uses Apple's Vision framework so it's iPhone only, icons don't show yet, and date fields open as pop-up dialogs on their own.
+The app was built and tested on iPhone first. It runs on Android too, but receipt scanning is iPhone only because it uses Apple's Vision framework.
 
 ## 1. Install the tools
 
